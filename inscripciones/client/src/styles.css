@@ -1,0 +1,385 @@
+:root {
+  --tinta: #1a1a2e;
+  --fondo: #f7f7fa;
+  --tarjeta: #ffffff;
+  --borde: #d5d5e0;
+  --acento: #2456d6;
+  --acento-oscuro: #1a41a5;
+  --rojo: #c62838;
+  --verde: #1d8a4a;
+  --radio: 10px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  font-size: 16px;
+  line-height: 1.45;
+  color: var(--tinta);
+  background: var(--fondo);
+}
+
+.pagina {
+  margin: 0 auto;
+  padding: 20px 16px 48px;
+}
+
+.pagina-angosta {
+  max-width: 480px;
+}
+
+.pagina-ancha {
+  max-width: 1000px;
+}
+
+h1 {
+  font-size: 1.6rem;
+  margin: 0 0 4px;
+}
+
+.subtitulo {
+  margin: 0 0 24px;
+  color: #5a5a6e;
+}
+
+/* ---- Campos ---------------------------------------------------------------- */
+
+.campo {
+  margin-bottom: 20px;
+  scroll-margin-top: 16px;
+}
+
+.campo-condicional {
+  margin-top: -8px;
+  padding-left: 12px;
+  border-left: 3px solid var(--borde);
+}
+
+label,
+.etiqueta {
+  display: block;
+  font-weight: 600;
+  margin-bottom: 6px;
+}
+
+.opcional {
+  font-weight: 400;
+  color: #5a5a6e;
+}
+
+input[type="text"],
+input[type="tel"],
+input[type="search"],
+input[type="password"],
+textarea {
+  width: 100%;
+  /* 16px mínimo: evita el zoom automático de iOS al enfocar. */
+  font-size: 16px;
+  font-family: inherit;
+  color: var(--tinta);
+  padding: 12px;
+  border: 1px solid var(--borde);
+  border-radius: var(--radio);
+  background: var(--tarjeta);
+}
+
+textarea {
+  resize: vertical;
+}
+
+input:focus-visible,
+textarea:focus-visible,
+button:focus-visible,
+a:focus-visible,
+canvas:focus-visible,
+input[type="checkbox"]:focus-visible {
+  outline: 3px solid var(--acento);
+  outline-offset: 2px;
+}
+
+input[aria-invalid="true"],
+textarea[aria-invalid="true"] {
+  border-color: var(--rojo);
+}
+
+.error {
+  margin: 6px 0 0;
+  color: var(--rojo);
+  font-weight: 600;
+}
+
+.ayuda {
+  margin: 6px 0 0;
+  color: #5a5a6e;
+  font-size: 0.95rem;
+}
+
+/* ---- Sí / No --------------------------------------------------------------- */
+
+.segmentado {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+.segmentado button {
+  font-size: 16px;
+  font-weight: 600;
+  padding: 14px;
+  min-height: 48px;
+  border: 1px solid var(--borde);
+  border-radius: var(--radio);
+  background: var(--tarjeta);
+  color: var(--tinta);
+  cursor: pointer;
+}
+
+.segmentado button.activo {
+  background: var(--acento);
+  border-color: var(--acento);
+  color: #fff;
+}
+
+/* ---- Autorización ---------------------------------------------------------- */
+
+.autorizacion {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+  padding: 14px;
+  border: 2px solid var(--borde);
+  border-radius: var(--radio);
+  background: var(--tarjeta);
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.autorizacion.marcada {
+  border-color: var(--verde);
+  background: #f0faf4;
+}
+
+.autorizacion input[type="checkbox"] {
+  width: 24px;
+  height: 24px;
+  flex-shrink: 0;
+  margin: 0;
+  accent-color: var(--verde);
+}
+
+/* ---- Firma ----------------------------------------------------------------- */
+
+.firma-canvas {
+  display: block;
+  width: 100%;
+  height: 180px;
+  border: 1px dashed var(--borde);
+  border-radius: var(--radio);
+  background: var(--tarjeta);
+  /* Que el navegador no scrollee mientras se firma. */
+  touch-action: none;
+}
+
+.firma-pie {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-top: 6px;
+}
+
+.firma-pie .ayuda {
+  margin: 0;
+}
+
+/* ---- Botones --------------------------------------------------------------- */
+
+.boton-principal {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  width: 100%;
+  font-size: 17px;
+  font-weight: 700;
+  padding: 16px;
+  min-height: 52px;
+  border: none;
+  border-radius: var(--radio);
+  background: var(--acento);
+  color: #fff;
+  cursor: pointer;
+}
+
+.boton-principal:active {
+  background: var(--acento-oscuro);
+}
+
+.boton-principal:disabled {
+  opacity: 0.7;
+  cursor: wait;
+}
+
+.boton-secundario {
+  display: inline-block;
+  font-size: 15px;
+  font-weight: 600;
+  font-family: inherit;
+  padding: 10px 14px;
+  border: 1px solid var(--borde);
+  border-radius: var(--radio);
+  background: var(--tarjeta);
+  color: var(--tinta);
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.spinner {
+  width: 18px;
+  height: 18px;
+  border: 3px solid rgba(255, 255, 255, 0.4);
+  border-top-color: #fff;
+  border-radius: 50%;
+  animation: girar 0.8s linear infinite;
+}
+
+@keyframes girar {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* ---- Confirmación ---------------------------------------------------------- */
+
+.confirmacion {
+  text-align: center;
+  padding-top: 64px;
+}
+
+.tilde {
+  width: 72px;
+  height: 72px;
+  margin: 0 auto 16px;
+  display: grid;
+  place-items: center;
+  font-size: 40px;
+  color: #fff;
+  background: var(--verde);
+  border-radius: 50%;
+}
+
+/* ---- Organizador ----------------------------------------------------------- */
+
+.controles-listado {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  align-items: center;
+  margin-bottom: 8px;
+}
+
+.controles-listado input[type="search"] {
+  flex: 1 1 220px;
+}
+
+.toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 600;
+  margin: 0;
+  cursor: pointer;
+}
+
+.toggle input[type="checkbox"] {
+  width: 20px;
+  height: 20px;
+  margin: 0;
+  accent-color: var(--acento);
+}
+
+.tabla-scroll {
+  overflow-x: auto;
+  border: 1px solid var(--borde);
+  border-radius: var(--radio);
+  background: var(--tarjeta);
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 15px;
+}
+
+th,
+td {
+  text-align: left;
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--borde);
+  white-space: nowrap;
+}
+
+td:first-child {
+  white-space: normal;
+  min-width: 140px;
+}
+
+tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.vacio {
+  text-align: center;
+  color: #5a5a6e;
+}
+
+.chip {
+  display: inline-block;
+  padding: 2px 10px;
+  border-radius: 999px;
+  font-weight: 700;
+  font-size: 13px;
+}
+
+.chip-alerta {
+  background: #fdecec;
+  color: var(--rojo);
+}
+
+/* ---- Modal de firma -------------------------------------------------------- */
+
+.modal-firma {
+  border: none;
+  border-radius: var(--radio);
+  padding: 20px;
+  max-width: min(90vw, 560px);
+}
+
+.modal-firma::backdrop {
+  background: rgba(20, 20, 40, 0.55);
+}
+
+.modal-firma h2 {
+  margin: 0 0 12px;
+  font-size: 1.1rem;
+}
+
+.modal-firma img {
+  display: block;
+  max-width: 100%;
+  border: 1px solid var(--borde);
+  border-radius: var(--radio);
+  background: #fff;
+}
+
+.modal-firma .boton-secundario {
+  margin-top: 12px;
+}
